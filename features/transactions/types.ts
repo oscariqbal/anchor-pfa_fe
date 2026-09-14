@@ -21,7 +21,10 @@ export type GetType = {
     name: string
   },
 }
-export type GetAllType = GetType[]
+export type GetAllType = {
+  items: GetType[],
+  totalItems: number
+}
 
 export type Params = {
   params: Promise<{

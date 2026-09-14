@@ -2,7 +2,7 @@ export type ReturnTypes<T = unknown> =
   | {
       success: true
       message: string
-      data: T | null
+      data: T
     }
   | {
       success: false
