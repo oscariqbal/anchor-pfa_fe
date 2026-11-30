@@ -1,10 +1,13 @@
 // types
 import { LoginReqType } from "@/features/auth/types";
 import { ReturnTypes } from "@/types/return.types";
+
+// APIs
+import { PUBLIC_API_BASE_URL } from "@/lib/api";
  
 export default async function login (data: LoginReqType): Promise<ReturnTypes> {
   try {
-    const response = await fetch("http://localhost:5555/api/auth/login", {
+    const response = await fetch(`${PUBLIC_API_BASE_URL}/auth/login`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

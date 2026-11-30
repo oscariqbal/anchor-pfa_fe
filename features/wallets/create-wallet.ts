@@ -2,9 +2,12 @@
 import { ReturnTypes } from "@/types/return.types";
 import { CreateType } from "@/features/wallets/types";
 
+// APIs
+import { PUBLIC_API_BASE_URL } from "@/lib/api";
+
 export default async function createWallet (data: CreateType): Promise<ReturnTypes<CreateType>> {
   try {
-    const response = await fetch(`http://localhost:5555/api/wallets`, {
+    const response = await fetch(`${PUBLIC_API_BASE_URL}/wallets`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

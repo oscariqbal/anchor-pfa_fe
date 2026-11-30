@@ -1,9 +1,12 @@
 // types
 import { ReturnTypes } from "@/types/return.types";
 
+// APIs
+import { PUBLIC_API_BASE_URL } from "@/lib/api";
+
 export default async function deleteyWallet(id: number): Promise<ReturnTypes> {
   try {
-    const response = await fetch(`http://localhost:5555/api/wallets/${id}`, {
+    const response = await fetch(`${PUBLIC_API_BASE_URL}/wallets/${id}`, {
       method: "DELETE",
       credentials: "include"
     });

@@ -13,11 +13,14 @@ import { UserProvider } from "@/contexts/UserContext"
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
+// APIs
+import { INTERNAL_API_BASE_URL } from "@/lib/api.server";
+
 export default async function ProtectedLayout({ children }: { children: React.ReactNode }) {
   const cookieStore = await cookies();
 
 //  try {
-    const response = await fetch( "http://localhost:5555/api/auth/me", {
+    const response = await fetch(`${INTERNAL_API_BASE_URL}/auth/me`, {
       headers: { Cookie: cookieStore.toString() },
       cache: "no-store",
     })

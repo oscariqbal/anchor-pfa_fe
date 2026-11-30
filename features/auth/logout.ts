@@ -1,9 +1,12 @@
 // types
 import { ReturnTypes } from "@/types/return.types";
 
+// APIs
+import { PUBLIC_API_BASE_URL } from "@/lib/api";
+
 export default async function logout (): Promise<ReturnTypes> {
   try {
-    const response = await fetch("http://localhost:5555/api/auth/logout", {
+    const response = await fetch(`${PUBLIC_API_BASE_URL}/auth/logout`, {
       method: "POST",
       credentials: "include",
     });

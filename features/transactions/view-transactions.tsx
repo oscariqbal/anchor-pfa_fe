@@ -76,19 +76,33 @@ export default function ViewTransactions() {
               <PaginationItem>
                 <PaginationPrevious href="#" />
               </PaginationItem>
-              {Array.from({ length: totalPages >= 3 ? 3 : totalPages }, (_, index) => (
-                <PaginationItem key={index + 1}>
-                  <PaginationLink href="#" onClick={(event) => {
-                    event.preventDefault() 
-                    setPage(index + 1)
-                    }} 
-                    isActive={page === index + 1}
-                  >
-                    {index + 1}
-                  </PaginationLink>
+              {page >= 5 && (
+                <PaginationItem>
+                  <PaginationEllipsis />
                 </PaginationItem>
-              ))}
-              {totalPages >= 3 && (
+              )}
+              {Array.from(
+                {length: Math.min(5, totalPages)}, (_, index) => {
+                  const startPage = Math.max(1, Math.min(page - 2, totalPages - 4))
+                  const pageNumber = startPage + index
+
+                  return (
+                    <PaginationItem key={pageNumber}>
+                      <PaginationLink
+                        href="#"
+                        onClick={(event) => {
+                          event.preventDefault()
+                          setPage(pageNumber)
+                        }}
+                        isActive={page === pageNumber}
+                      >
+                        {pageNumber}
+                      </PaginationLink>
+                    </PaginationItem>
+                  )
+                }
+              )}
+              {totalPages >= 5 && (
                 <>
                   <PaginationItem>
                     <PaginationEllipsis />
@@ -100,11 +114,11 @@ export default function ViewTransactions() {
                     isActive={page === totalPages}>
                     {totalPages}
                   </PaginationLink>
-                  <PaginationItem>
-                    <PaginationNext href="#" />
-                  </PaginationItem>
                 </>
               )}
+              <PaginationItem>
+                <PaginationNext href="#" />
+              </PaginationItem>
             </PaginationContent>
           </Pagination>
         </>

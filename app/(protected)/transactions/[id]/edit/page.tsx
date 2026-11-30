@@ -2,7 +2,7 @@
 import EditTransactionCard  from "@/features/transactions/edit-transaction-card";
 
 // APIs
-import getAllWallets from "@/features/wallets/get-wallets";
+import getWallets from "@/features/wallets/get-wallets";
 import getTransaction from "@/features/transactions/get-transaction";
 
 // types
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 export default async function TransactionEdit({ params }: Params) {
   const { id } = await params;
-  const wallets = await getAllWallets()
+  const wallets = await getWallets()
   const oldTransaction = await getTransaction(id)
   
   if (!wallets.success) {

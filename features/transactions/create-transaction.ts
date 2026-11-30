@@ -2,9 +2,12 @@
 import { ReturnTypes } from "@/types/return.types";
 import { CreateAPIType } from "@/features/transactions/types";
 
+// APIs
+import { PUBLIC_API_BASE_URL } from "@/lib/api";
+
 export default async function createTransaction (data: CreateAPIType): Promise<ReturnTypes<CreateAPIType>> {
   try {
-    const response = await fetch(`http://localhost:5555/api/transactions`, {
+    const response = await fetch(`${PUBLIC_API_BASE_URL}/api/transactions`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

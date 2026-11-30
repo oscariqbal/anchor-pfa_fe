@@ -2,9 +2,12 @@
 import { ReturnTypes } from "@/types/return.types";
 import { UpdateAPIType } from "@/features/transactions/types";
 
+// APIs
+import { PUBLIC_API_BASE_URL } from "@/lib/api";
+
 export default async function updateTransaction (data: UpdateAPIType, id: number): Promise<ReturnTypes<UpdateAPIType>> {
   try {
-    const response = await fetch(`http://localhost:5555/api/transactions/${id}`, {
+    const response = await fetch(`${PUBLIC_API_BASE_URL}/transactions/${id}`, {
       method: "PATCH",
       headers: {
         "Content-Type": "application/json",

@@ -6,7 +6,7 @@ import PeriodicSummary from "@/features/overview/periodic-summary"
 import CreateTransactionDialog from "@/features/transactions/create-transaction-dialog";
 
 // api
-import viewAllWallets from "@/features/wallets/get-wallets";
+import getWallets from "@/features/wallets/get-wallets";
 
 // others
 import type { Metadata } from "next";
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 export default async function Overview() {
-  const result = await viewAllWallets()
+  const result = await getWallets()
 
   if (!result.success || !result.data) {
     throw new Error(result.message)

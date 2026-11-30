@@ -2,9 +2,12 @@
 import { ReturnTypes } from "@/types/return.types";
 import { GetSummaryType } from "@/features/overview/types";
 
+// APIs
+import { PUBLIC_API_BASE_URL } from "@/lib/api";
+
 export default async function transactionSummary (query: string): Promise<ReturnTypes<GetSummaryType>> {
   try {
-    const response = await fetch(`http://localhost:5555/api/transactions/summary${query}`, {
+    const response = await fetch(`${PUBLIC_API_BASE_URL}/transactions/summary${query}`, {
       method: "GET",
       credentials: "include",
       cache: "no-store"

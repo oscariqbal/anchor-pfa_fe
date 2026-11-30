@@ -90,7 +90,7 @@ export default function RegisterForm() {
                     ? () => toast.error(errors.root?.serverError.message, {description: "Please try again", position: "top-center"})
                     : undefined
                 }>
-                  {isSubmitting ? <Spinner /> : "Sign In"}
+                  {isSubmitting ? <Spinner /> : "Sign Up"}
                 </Button>
               </Field>
               <Field orientation="horizontal" className="flex justify-center">
