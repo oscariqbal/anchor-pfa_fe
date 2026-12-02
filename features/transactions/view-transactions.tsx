@@ -7,14 +7,47 @@ import { Pagination, PaginationContent, PaginationEllipsis, PaginationItem, Pagi
 import getTransactions from "@/features/transactions/get-transactions";
 
 // types
-import { GetAllType } from "@/features/transactions/types";
+import { GetAllType, GetType } from "@/features/transactions/types";
 
 // others
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { format, isSameDay, subDays } from "date-fns";
+import { toZonedTime } from "date-fns-tz";
 import { useState, useEffect } from "react";
+import { useUser } from "@/contexts/UserContext";
+
+function formatDateGroupLabel(zonedDate: Date, nowZoned: Date, yesterdayZoned: Date): string {
+  if (isSameDay(zonedDate, nowZoned)) return "Today";
+  if (isSameDay(zonedDate, yesterdayZoned)) return "Yesterday";
+  return format(zonedDate, "dd MMM yyyy");
+}
+
+function groupTransactionsByDate(items: GetType[], timezone: string) {
+  const nowZoned = toZonedTime(new Date(), timezone);
+  const yesterdayZoned = subDays(nowZoned, 1);
+  const groups = new Map<string, { label: string; items: { item: GetType; time: string }[] }>();
+
+  for (const item of items) {
+    const zonedDate = toZonedTime(item.datetime, timezone);
+    const key = format(zonedDate, "yyyy-MM-dd");
+    const existing = groups.get(key);
+
+    if (existing) {
+      existing.items.push({ item, time: format(zonedDate, "HH:mm") });
+    } else {
+      groups.set(key, {
+        label: formatDateGroupLabel(zonedDate, nowZoned, yesterdayZoned),
+        items: [{ item, time: format(zonedDate, "HH:mm") }],
+      });
+    }
+  }
+
+  return Array.from(groups.entries()).map(([key, value]) => ({ key, ...value }));
+}
 
 export default function ViewTransactions() {
+  const user = useUser();
   // await new Promise((resolve) => setTimeout(resolve, 5000))
   const [page, setPage] = useState<number>(1)
   const [data, setData] = useState<GetAllType | null>(null)
@@ -35,92 +68,144 @@ export default function ViewTransactions() {
     fetchTransaction()
   }, [page])
 
-  const totalPages = data ? Math.ceil(data?.totalItems / 20) : 0
+  const totalPages = data ? Math.ceil(data.totalItems / 20) : 0
+  const startPage = Math.max(1, Math.min(page - 2, totalPages - 4))
+  const endPage = Math.min(totalPages, startPage + 4)
+
+  const groupedTransactions = data?.items
+    ? groupTransactionsByDate(data.items, user.timezone)
+    : [];
 
   return (
     <div className="flex flex-col gap-8">
       {data?.items && (
         <>
-          <div className="flex flex-col gap-2">
-            {data.items.map(({ id, type, amount, note, datetime, sourceWallet, destinationWallet }) => (
-              <div key={id}>
-                <Link href={`/transactions/${id}`}>
-                  <Card size="sm" className="rounded-md">
-                    <CardContent className="grid grid-flow-col grid-rows-2">
-                      { sourceWallet && destinationWallet ? (
-                        <p>{sourceWallet.name} to {destinationWallet.name}</p>
-                      ) : sourceWallet ? (
-                        <p>{sourceWallet.name}</p>
-                      ) : destinationWallet ? (
-                        <p>{destinationWallet.name}</p>
-                      ) : (
-                        <p></p>
-                      )}
-                      <p className="text-muted-foreground">{note}</p>
-                      <p className={cn(
-                        "text-right",
-                        type === "INCOME" && "text-green-500",
-                        type === "EXPENSE" && "text-red-500",
-                        type === "TRANSFER" && "text-yellow-500"
-                        )}>Rp. {amount}</p>
-                      <p className="text-right text-muted-foreground">{datetime}</p>
-                    </CardContent>
-                  </Card>
-                </Link>
+          <div className="flex flex-col gap-6">
+            {groupedTransactions.map(({ key, label, items }) => (
+              <div key={key} className="flex flex-col gap-2">
+                <h3 className="text-sm font-medium text-muted-foreground">{label}</h3>
+                {items.map(({ item: { id, type, amount, note, sourceWallet, destinationWallet }, time }) => (
+                  <div key={id}>
+                    <Link href={`/transactions/${id}`}>
+                      <Card size="sm" className="rounded-md">
+                        <CardContent className="grid grid-flow-col grid-rows-2">
+                          { sourceWallet && destinationWallet ? (
+                            <p>{sourceWallet.name} to {destinationWallet.name}</p>
+                          ) : sourceWallet ? (
+                            <p>{sourceWallet.name}</p>
+                          ) : destinationWallet ? (
+                            <p>{destinationWallet.name}</p>
+                          ) : (
+                            <p></p>
+                          )}
+                          <p className="text-muted-foreground">{note}</p>
+                          <p className={cn(
+                            "text-right",
+                            type === "INCOME" && "text-green-500",
+                            type === "EXPENSE" && "text-red-500",
+                            type === "TRANSFER" && "text-yellow-500"
+                            )}>Rp. {amount}</p>
+                          <p className="text-right text-muted-foreground">{time}</p>
+                        </CardContent>
+                      </Card>
+                    </Link>
+                  </div>
+                ))}
               </div>
             ))}
           </div>
           <p>Total items: {data.totalItems}</p>
-          <Pagination>
-            <PaginationContent>
-              <PaginationItem>
-                <PaginationPrevious href="#" />
-              </PaginationItem>
-              {page >= 5 && (
+          {totalPages > 1 && (
+            <Pagination>
+              <PaginationContent>
                 <PaginationItem>
-                  <PaginationEllipsis />
+                  <PaginationPrevious
+                    href="#"
+                    aria-disabled={page <= 1}
+                    className={page <= 1 ? "pointer-events-none opacity-50" : undefined}
+                    onClick={(event) => {
+                      event.preventDefault()
+                      if (page > 1) setPage(page - 1)
+                    }}
+                  />
                 </PaginationItem>
-              )}
-              {Array.from(
-                {length: Math.min(5, totalPages)}, (_, index) => {
-                  const startPage = Math.max(1, Math.min(page - 2, totalPages - 4))
-                  const pageNumber = startPage + index
-
-                  return (
-                    <PaginationItem key={pageNumber}>
+                {startPage > 1 && (
+                  <>
+                    <PaginationItem>
                       <PaginationLink
                         href="#"
                         onClick={(event) => {
                           event.preventDefault()
-                          setPage(pageNumber)
+                          setPage(1)
                         }}
-                        isActive={page === pageNumber}
+                        isActive={page === 1}
                       >
-                        {pageNumber}
+                        1
                       </PaginationLink>
                     </PaginationItem>
-                  )
-                }
-              )}
-              {totalPages >= 5 && (
-                <>
-                  <PaginationItem>
-                    <PaginationEllipsis />
-                  </PaginationItem>
-                  <PaginationLink onClick={(event) => {
-                    event.preventDefault() 
-                    setPage(totalPages)
-                    }} 
-                    isActive={page === totalPages}>
-                    {totalPages}
-                  </PaginationLink>
-                </>
-              )}
-              <PaginationItem>
-                <PaginationNext href="#" />
-              </PaginationItem>
-            </PaginationContent>
-          </Pagination>
+                    {startPage > 2 && (
+                      <PaginationItem>
+                        <PaginationEllipsis />
+                      </PaginationItem>
+                    )}
+                  </>
+                )}
+                {Array.from(
+                  { length: endPage - startPage + 1 },
+                  (_, index) => {
+                    const pageNumber = startPage + index
+
+                    return (
+                      <PaginationItem key={pageNumber}>
+                        <PaginationLink
+                          href="#"
+                          onClick={(event) => {
+                            event.preventDefault()
+                            setPage(pageNumber)
+                          }}
+                          isActive={page === pageNumber}
+                        >
+                          {pageNumber}
+                        </PaginationLink>
+                      </PaginationItem>
+                    )
+                  }
+                )}
+                {endPage < totalPages && (
+                  <>
+                    {endPage < totalPages - 1 && (
+                      <PaginationItem>
+                        <PaginationEllipsis />
+                      </PaginationItem>
+                    )}
+                    <PaginationItem>
+                      <PaginationLink
+                        href="#"
+                        onClick={(event) => {
+                          event.preventDefault()
+                          setPage(totalPages)
+                        }}
+                        isActive={page === totalPages}
+                      >
+                        {totalPages}
+                      </PaginationLink>
+                    </PaginationItem>
+                  </>
+                )}
+                <PaginationItem>
+                  <PaginationNext
+                    href="#"
+                    aria-disabled={page >= totalPages}
+                    className={page >= totalPages ? "pointer-events-none opacity-50" : undefined}
+                    onClick={(event) => {
+                      event.preventDefault()
+                      if (page < totalPages) setPage(page + 1)
+                    }}
+                  />
+                </PaginationItem>
+              </PaginationContent>
+            </Pagination>
+          )}
         </>
       )}
     </div>

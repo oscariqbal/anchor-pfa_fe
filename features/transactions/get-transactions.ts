@@ -5,13 +5,10 @@ import { ReturnTypes } from "@/types/return.types";
 // APIs
 import { PUBLIC_API_BASE_URL } from "@/lib/api";
 
-export default async function getTransactions(query?: string): Promise<ReturnTypes<GetAllType>> {
+export default async function getTransactions(query: string = ""): Promise<ReturnTypes<GetAllType>> {
   try {
     const response = await fetch(`${PUBLIC_API_BASE_URL}/transactions${query}`, {
       method: "GET",
-      headers: {
-        Cookie: cookieStore.toString(),
-      },
       credentials: "include"
     });
 
