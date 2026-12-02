@@ -1,11 +1,11 @@
 services:
   frontend:
-    build:
-      context: .
+    build: .
     environment:
       INTERNAL_API_URL: ${INTERNAL_API_URL}
     networks:
-      - pfa_network
+      - external_network
 networks:
-  pfa_network:
+  external_network:
+    name: ${EXTERNAL_NETWORK}
     external: true

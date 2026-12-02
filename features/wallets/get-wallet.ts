@@ -3,7 +3,7 @@ import { ReturnTypes } from "@/types/return.types";
 import { GetType } from "@/features/wallets/types";
 
 // APIs
-import { INTERNAL_API_BASE_URL } from "@/lib/api.server";
+import { getInternalApiBaseUrl } from "@/lib/api.server";
 
 // others
 import { cookies } from "next/headers";
@@ -11,7 +11,7 @@ import { cookies } from "next/headers";
 export default async function getWallet(id: number): Promise<ReturnTypes<GetType>> {
   const cookieStore = await cookies();
   try {
-    const response = await fetch(`${INTERNAL_API_BASE_URL}/wallets/${id}`, {
+    const response = await fetch(`${getInternalApiBaseUrl()}/wallets/${id}`, {
       method: "GET",
       headers: {
         Cookie: cookieStore.toString(),

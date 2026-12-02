@@ -7,8 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "docker:dev": "docker compose --env-file .env.dev -f compose.yml -f compose.dev.yml up --build --watch",
-    "docker:dev:down": "docker compose --env-file .env.dev -f compose.yml -f compose.dev.yml down"
+    "docker:dev": "docker compose --env-file .env.dev -f compose.yml -f compose.dev.yml",
+    "docker:test": "docker compose --env-file .env.test -f compose.yml -f compose.test.yml",
+    "docker:prod": "docker compose --env-file .env.prod -f compose.yml -f compose.prod.yml"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",

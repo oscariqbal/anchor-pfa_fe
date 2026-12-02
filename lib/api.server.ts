@@ -1,9 +1,11 @@
 import "server-only"
 
-const INTERNAL_API_URL = process.env.INTERNAL_API_URL;
+export function getInternalApiBaseUrl(): string {
+  const internalApiUrl = process.env.INTERNAL_API_URL;
 
-if (!INTERNAL_API_URL) {
-  throw new Error("INTERNAL_API_URL is not configured");
+  if (!internalApiUrl) {
+    throw new Error("INTERNAL_API_URL is not configured");
+  }
+
+  return internalApiUrl.replace(/\/+$/, "");
 }
-
-export const INTERNAL_API_BASE_URL = INTERNAL_API_URL.replace(/\/+$/, "");
