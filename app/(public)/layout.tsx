@@ -2,38 +2,38 @@
 import HeaderPublic from "@/app/(public)/header";
 import FooterPublic from "@/app/(public)/footer";
 
+// APIs
+import { getInternalApiBaseUrl } from "@/lib/api.server";
+
 // others
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
 export default async function PublicLayout({ children } : { children: React.ReactNode }) {
   const cookieStore = await cookies()
+  let isAuthenticated = false
   try {
-    const response = await fetch("http://localhost:5555/api/auth/me", {
+    const response = await fetch(`${getInternalApiBaseUrl()}/auth/me`, {
       headers: {
         Cookie: cookieStore.toString(),
       },
       cache: "no-store",
     })
 
-    if (response.ok) {
-      redirect("/overview")
-    } else {
-      return (
-        <>
-          <HeaderPublic />
-          {children}
-          <FooterPublic />
-        </>
-      )
-    }
+    isAuthenticated = response.ok
   } catch (error) {
-    return (
-      <main>
-        <HeaderPublic />
-        {children}
-        <FooterPublic />
-      </main>
-    )
+    isAuthenticated=false
   }
+
+  if (isAuthenticated) {
+    redirect("/overview")
+  }
+
+  return (
+    <>
+      <HeaderPublic />
+        {children}
+      <FooterPublic />
+    </>
+  )
 }
