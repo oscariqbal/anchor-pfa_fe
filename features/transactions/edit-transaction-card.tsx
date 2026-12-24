@@ -88,22 +88,27 @@ export default function EditTransactionCard({id, wallets, oldTransaction}: {id: 
 
     const utcDate = fromZonedTime(datetime, user.timezone)
 
-    const updateResult = await updateTransaction({...formData, datetime: utcDate.toISOString()}, id)
+    const result = await updateTransaction({...formData, datetime: utcDate.toISOString()}, id)
 
-    if (updateResult.success) {
+    if (result.success) {
       reset()
       setOpenDialog(false)
       route.replace(`/transactions/${id}`)
-    } else {
-      if (updateResult.errors.field) {
-        applyFieldErrors(updateResult.errors.field, setError) // type assertion issue here
-      }
-      if (updateResult.errors.general) {
-        setError("root.serverError", {
-          message: updateResult.errors.general[0] ?? updateResult.message
-        });
-        toast.error(updateResult.errors.general[0] ?? updateResult.message, {description: "Please try again", position: "top-center"})
-      }
+      return
+    }
+    if (result.errors?.field) {
+      applyFieldErrors(result.errors.field, setError) // type assertion issue here
+    }
+    if (result.errors?.general) {
+      setError("root.serverError", {
+        message: result.errors.general[0],
+      });
+    }
+    if (!result.errors?.field && !result.errors?.general) {
+      toast.error(result.message, {
+        description: "Please try again", 
+        position: "top-center"
+      })
     }
   }
 

@@ -28,7 +28,10 @@ export default function DestroyTransactionDialog({id}: { id: number }) {
       setLoading(false)
       route.replace(`/transactions`)
     } else {
-      toast.error(result.errors.general?.[0] ?? result.message, {description: "Please try again", position: "top-center"})
+      toast.error(result.errors.general?.[0] ?? result.message, {
+        description: "Please try again",
+        position: "top-center"
+      })
       setLoading(false)
     }
   }

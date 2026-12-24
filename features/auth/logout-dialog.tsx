@@ -27,10 +27,14 @@ export default function LogOutDialog({open, onOpenChange} : {open: boolean, onOp
     if (result.success) {
       setLoading(false)
       route.replace(`/login`)
-    } else {
-      toast.error(result.errors.general?.[0] ?? result.message, {description: "Please try again", position: "top-center"})
-      setLoading(false)
+      return
     }
+    
+    toast.error(result.errors?.general?.[0] ?? result.message, {
+      description: "Please try again",
+      position: "top-center"
+    })
+    setLoading(false)
   }
 
   return (

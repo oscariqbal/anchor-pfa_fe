@@ -21,8 +21,8 @@ export default async function PublicLayout({ children } : { children: React.Reac
     })
 
     isAuthenticated = response.ok
-  } catch (error) {
-    isAuthenticated=false
+  } catch {
+    isAuthenticated = false
   }
 
   if (isAuthenticated) {

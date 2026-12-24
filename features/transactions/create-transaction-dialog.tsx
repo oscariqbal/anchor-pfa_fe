@@ -83,8 +83,7 @@ export default function CreateTransactionDialog({walletData}: {walletData: GetAl
       route.refresh()
       return
     }
-
-    if (result.errors.field) {
+    if (result.errors?.field) {
       if (Object.hasOwn(result.errors.field, "datetime")) {
         toast.error(result.errors.field["datetime"][0] ?? result.message, {
           description: "Please try again", 
@@ -94,14 +93,13 @@ export default function CreateTransactionDialog({walletData}: {walletData: GetAl
 
       applyFieldErrors(result.errors.field, setError) // type assertion issue here
     }
-
-    if (result.errors.general) {
-      const message = result.errors.general[0] ?? result.message
+    if (result.errors?.general) {
       setError("root.serverError", {
-        message: message
+        message: result.errors.general[0]
       })
-
-      toast.error(message, {
+    }
+    if (!result.errors?.field && !result.errors?.general) {
+      toast.error(result.message, {
         description: "Please try again", 
         position: "top-center"
       })

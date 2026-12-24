@@ -42,16 +42,21 @@ export default function RegisterForm() {
   
     if (result.success) {
       route.replace("/login")
-    } else {
-      if (result.errors.field) {
-        applyFieldErrors(result.errors.field, setError) // type assertion issue here
-      }
-      if (result.errors.general) {
-        setError("root.serverError", {
-          message: result.errors.general[0] ?? result.message,
-        })
-        toast.error(result.errors.general[0] ?? result.message, {description: "Please try again", position: "top-center"})
-      }
+      return
+    }
+    if (result.errors?.field) {
+      applyFieldErrors(result.errors.field, setError) // type assertion issue here
+    }
+    if (result.errors?.general) {
+      setError("root.serverError", {
+        message: result.errors.general[0],
+      })
+    }
+    if (!result.errors?.field && !result.errors?.general) {
+      toast.error(result.message, {
+        description: "Please try again", 
+        position: "top-center"
+      })
     }
   }
 

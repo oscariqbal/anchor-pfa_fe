@@ -2,6 +2,7 @@
 // ui components
 import { Card, CardContent } from "@/components/ui/card"
 import { Pagination, PaginationContent, PaginationEllipsis, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from "@/components/ui/pagination"
+import { Button } from "@/components/ui/button";
 
 // api
 import getTransactions from "@/features/transactions/get-transactions";
@@ -51,22 +52,35 @@ export default function ViewTransactions() {
   // await new Promise((resolve) => setTimeout(resolve, 5000))
   const [page, setPage] = useState<number>(1)
   const [data, setData] = useState<GetAllType | null>(null)
+  const [error, setError] = useState<string | null>(null)
+  const [isLoading, setIsLoading] = useState<boolean>(true)
+  const [retryCount, setRetryCount] = useState<number>(0)
 
   useEffect(() => {
+    let isCancelled = false
+
     async function fetchTransaction() {
+      setIsLoading(true)
+      setError(null)
+
       const result = await getTransactions(`?page=${page}`)
 
-      // throw new Error()
+      if (isCancelled) return
       if (result.success) {
         setData(result.data)
-        
       } else {
-        throw new Error(result.message)
+        setError(result.message)
       }
+
+      setIsLoading(false)
     }
 
     fetchTransaction()
-  }, [page])
+
+    return () => {
+      isCancelled = true
+    }
+  }, [page, retryCount])
 
   const totalPages = data ? Math.ceil(data.totalItems / 20) : 0
   const startPage = Math.max(1, Math.min(page - 2, totalPages - 4))
@@ -75,6 +89,21 @@ export default function ViewTransactions() {
   const groupedTransactions = data?.items
     ? groupTransactionsByDate(data.items, user.timezone)
     : [];
+
+  if (isLoading) {
+    return <p className="text-sm text-muted-foreground">Loading transactions...</p>
+  }
+
+  if (error) {
+    return (
+      <div className="border border-border rounded-sm bg-destructive/10 p-8 flex flex-col gap-4 justify-center items-center">
+        <p className="text-center text-destructive">{error}</p>
+        <Button className="cursor-pointer" onClick={() => setRetryCount((c) => c + 1)}>
+          Try again
+        </Button>
+      </div>
+    )
+  }
 
   return (
     <div className="flex flex-col gap-8">
