@@ -60,7 +60,7 @@ export default function LoginForm() {
   }
 
   return (
-    <Card className="w-100 bg-transparent border-none shadow-none ring-0">
+    <Card className="w-full max-w-100 md:w-100 bg-transparent border-none shadow-none ring-0">
       <CardContent>
         <FieldSet>
           <FieldLegend>Sign In</FieldLegend>

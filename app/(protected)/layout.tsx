@@ -43,10 +43,10 @@ export default async function ProtectedLayout({ children }: { children: React.Re
     <UserProvider user={userData}>
       <SidebarProvider>
         <AppSidebar />
-        <main className="w-full">
+        <main className="w-full min-w-0">
           <HeaderProtected />
           <Separator />
-          <div className="p-4">
+          <div className="p-4 md:p-6">
             {children}
           </div>
         </main>
