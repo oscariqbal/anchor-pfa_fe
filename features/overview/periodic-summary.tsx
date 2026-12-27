@@ -20,6 +20,7 @@ import helper from "@/features/overview/helper";
 
 // others
 import { useState, useEffect, useMemo } from "react";
+import { formatRupiah } from "@/lib/utils";
 
 /* mapper for grouping income/expense trends into one array-> for income/expense trends chart data
   const chartConfig = {
@@ -85,7 +86,7 @@ export default function PeriodicSummary() {
     <section className="flex flex-col gap-4">
       <Select value={period} onValueChange={(value) => setPeriod(value as PeriodsType)}>
         <SelectTrigger className="w-full">
-          <SelectValue placeholder="Theme" />
+          <SelectValue placeholder="Select Period" />
         </SelectTrigger>
         <SelectContent position="popper">
           <SelectGroup>
@@ -104,9 +105,8 @@ export default function PeriodicSummary() {
               Cash Flow
             </CardDescription>
           </CardHeader>
-          <CardContent className="text-xl flex justify-between">
-            <p>Rp.</p>
-            {summaryLoading ? <SkeletonText /> : (<p className="font-bold">{summaryData?.cashFlow}</p>)}
+          <CardContent className="text-xl flex justify-end">
+            {summaryLoading ? <SkeletonText /> : (<p className="font-bold">{formatRupiah(summaryData?.cashFlow)}</p>)}
           </CardContent>
         </Card>
         <Card className="rounded-md bg-transparent" size="sm">
@@ -115,9 +115,8 @@ export default function PeriodicSummary() {
               Total Income
             </CardDescription>
           </CardHeader>
-          <CardContent className="text-xl flex justify-between">
-            <p>Rp.</p>
-            {summaryLoading ? <SkeletonText /> : (<p className="font-bold text-green-500">{summaryData?.totalIncome}</p>)}
+          <CardContent className="text-xl flex justify-end">
+            {summaryLoading ? <SkeletonText /> : (<p className="font-bold text-green-500">{formatRupiah(summaryData?.totalIncome)}</p>)}
           </CardContent>
         </Card>
         <Card className="rounded-md bg-transparent" size="sm">
@@ -126,9 +125,8 @@ export default function PeriodicSummary() {
               Total Expense
             </CardDescription>
           </CardHeader>
-          <CardContent className="text-xl flex justify-between">
-            <p>Rp.</p>
-            {summaryLoading ? <SkeletonText /> : (<p className="font-bold text-red-500">{summaryData?.totalExpense}</p>)}
+          <CardContent className="text-xl flex justify-end">
+            {summaryLoading ? <SkeletonText /> : (<p className="font-bold text-red-500">{formatRupiah(summaryData?.totalExpense)}</p>)}
           </CardContent>
         </Card>
       </div>

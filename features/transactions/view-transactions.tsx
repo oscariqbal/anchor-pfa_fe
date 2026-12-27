@@ -12,7 +12,7 @@ import { GetAllType, GetType } from "@/features/transactions/types";
 
 // others
 import Link from "next/link";
-import { cn } from "@/lib/utils";
+import { cn, formatRupiah } from "@/lib/utils";
 import { format, isSameDay, subDays } from "date-fns";
 import { toZonedTime } from "date-fns-tz";
 import { useState, useEffect } from "react";
@@ -133,7 +133,9 @@ export default function ViewTransactions() {
                             type === "INCOME" && "text-green-500",
                             type === "EXPENSE" && "text-red-500",
                             type === "TRANSFER" && "text-yellow-500"
-                            )}>Rp. {amount}</p>
+                            )}>
+                            {formatRupiah(amount)}
+                          </p>
                           <p className="text-right text-muted-foreground">{time}</p>
                         </CardContent>
                       </Card>

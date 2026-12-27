@@ -7,6 +7,7 @@ import getWallets from "@/features/wallets/get-wallets";
 
 // others
 import Link from "next/link";
+import { formatRupiah } from "@/lib/utils";
 
 export default async function ViewWallets() {
   // await new Promise((resolve) => setTimeout(resolve, 5000))
@@ -29,9 +30,8 @@ export default async function ViewWallets() {
                   <Badge variant="secondary">{type}</Badge>
                 </CardAction>
               </CardHeader>
-              <CardContent className="text-lg flex justify-between">
-                <p>Rp.</p>
-                <p className="font-bold">{balance}</p>
+              <CardContent className="text-lg">
+                <p className="font-bold text-right">{formatRupiah(balance)}</p>
               </CardContent>
             </Card>
           </Link>

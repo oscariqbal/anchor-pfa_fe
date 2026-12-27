@@ -5,6 +5,9 @@ import { Badge } from "@/components/ui/badge";
 // APIs
 import getWallet from "@/features/wallets/get-wallet";
 
+// others
+import { formatRupiah } from "@/lib/utils";
+
 export default async function ViewWallet({id}: {id: number}) {
   // await new Promise((resolve) => setTimeout(resolve, 5000))
   const result = await getWallet(id)
@@ -29,9 +32,8 @@ export default async function ViewWallet({id}: {id: number}) {
               {result.data.description}
             </CardDescription>
           </CardHeader>
-          <CardContent className="text-lg md:text-xl flex justify-between">
-            <p>Rp.</p>
-            <p className="font-bold">{result.data.balance}</p>
+          <CardContent className="text-lg md:text-xl">
+            <p className="font-bold text-right">{formatRupiah(result.data.balance)}</p>
           </CardContent>
         </Card>
       )}

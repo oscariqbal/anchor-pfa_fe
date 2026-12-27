@@ -10,6 +10,7 @@ import getWallets from "@/features/wallets/get-wallets";
 
 // others
 import type { Metadata } from "next";
+import { formatRupiah } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Overview",
@@ -33,9 +34,8 @@ export default async function Overview() {
               Available Balance
             </CardDescription>
           </CardHeader>
-          <CardContent className="text-2xl flex justify-between">
-            <p>Rp.</p>
-            <p className="font-bold">{total}</p>
+          <CardContent className="text-2xl">
+            <p className="font-bold text-right">{formatRupiah(total)}</p>
           </CardContent>
         </Card>
       </div>
