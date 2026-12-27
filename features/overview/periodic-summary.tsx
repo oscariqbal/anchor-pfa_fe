@@ -116,7 +116,7 @@ export default function PeriodicSummary() {
             </CardDescription>
           </CardHeader>
           <CardContent className="text-xl flex justify-end">
-            {summaryLoading ? <SkeletonText /> : (<p className="font-bold text-green-500 tabular-nums tracking-tight">{formatRupiah(summaryData?.totalIncome)}</p>)}
+            {summaryLoading ? <SkeletonText /> : (<p className="font-bold text-emerald-600 dark:text-emerald-400 tabular-nums tracking-tight">{formatRupiah(summaryData?.totalIncome)}</p>)}
           </CardContent>
         </Card>
         <Card className="rounded-md bg-transparent" size="sm">
@@ -126,7 +126,7 @@ export default function PeriodicSummary() {
             </CardDescription>
           </CardHeader>
           <CardContent className="text-xl flex justify-end">
-            {summaryLoading ? <SkeletonText /> : (<p className="font-bold text-red-500 tabular-nums tracking-tight">{formatRupiah(summaryData?.totalExpense)}</p>)}
+            {summaryLoading ? <SkeletonText /> : (<p className="font-bold text-rose-600 dark:text-rose-400 tabular-nums tracking-tight">{formatRupiah(summaryData?.totalExpense)}</p>)}
           </CardContent>
         </Card>
       </div>

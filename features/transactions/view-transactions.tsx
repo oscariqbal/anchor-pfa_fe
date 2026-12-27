@@ -130,9 +130,9 @@ export default function ViewTransactions() {
                           <p className="text-muted-foreground">{note}</p>
                           <p className={cn(
                             "text-right tabular-nums",
-                            type === "INCOME" && "text-green-500",
-                            type === "EXPENSE" && "text-red-500",
-                            type === "TRANSFER" && "text-yellow-500"
+                            type === "INCOME" && "text-emerald-600 dark:text-emerald-400",
+                            type === "EXPENSE" && "text-rose-600 dark:text-rose-400",
+                            type === "TRANSFER" && "text-amber-600 dark:text-amber-400"
                             )}>
                             {formatRupiah(amount)}
                           </p>
