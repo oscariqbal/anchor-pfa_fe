@@ -35,7 +35,7 @@ export default async function Overview() {
             </CardDescription>
           </CardHeader>
           <CardContent className="text-2xl">
-            <p className="font-bold text-right">{formatRupiah(total)}</p>
+            <p className="font-bold text-right tabular-nums tracking-tight">{formatRupiah(total)}</p>
           </CardContent>
         </Card>
       </div>

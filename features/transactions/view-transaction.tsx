@@ -31,7 +31,7 @@ export default async function ViewTransaction({id}: {id: number}) {
               </div>
               <div className="grid grid-cols-2 md:grid-cols-4">
                 <dt className="text-xs md:text-sm">Amount</dt>
-                <dd className="text-xs md:text-sm">{formatRupiah(result.data.amount)}</dd>
+                <dd className="text-xs md:text-sm tabular-nums">{formatRupiah(result.data.amount)}</dd>
               </div>
               <div className="grid grid-cols-2 md:grid-cols-4">
                 <dt className="text-xs md:text-sm">Note</dt>

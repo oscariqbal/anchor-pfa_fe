@@ -33,7 +33,7 @@ export default async function ViewWallet({id}: {id: number}) {
             </CardDescription>
           </CardHeader>
           <CardContent className="text-lg md:text-xl">
-            <p className="font-bold text-right">{formatRupiah(result.data.balance)}</p>
+            <p className="font-bold text-right tabular-nums tracking-tight">{formatRupiah(result.data.balance)}</p>
           </CardContent>
         </Card>
       )}

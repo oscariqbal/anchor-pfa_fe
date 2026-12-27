@@ -31,7 +31,7 @@ export default async function ViewWallets() {
                 </CardAction>
               </CardHeader>
               <CardContent className="text-lg">
-                <p className="font-bold text-right">{formatRupiah(balance)}</p>
+                <p className="font-bold text-right tabular-nums tracking-tight">{formatRupiah(balance)}</p>
               </CardContent>
             </Card>
           </Link>
